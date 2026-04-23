@@ -1,0 +1,7 @@
+__pycache__/
+node_modules/
+.env
+venv/
+*.pyc
+.DS_Store
+client/node_modules/
