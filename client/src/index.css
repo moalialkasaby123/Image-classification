@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-bg: #030305;
+  --color-cyber-panel: #0a0a0f;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-pink: #ff0055;
+  --color-neon-purple: #b026ff;
+  --color-neon-green: #39ff14;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: var(--color-cyber-bg);
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: #e0e0e0;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Cyber panel instead of glass */
+.cyber-panel {
+  background: rgba(10, 10, 15, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.05), inset 0 0 20px rgba(0, 240, 255, 0.02);
+  backdrop-filter: blur(8px);
+  position: relative;
+  border-radius: 4px;
+}
+
+.cyber-panel::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 15px; height: 15px;
+  border-top: 2px solid var(--color-neon-cyan);
+  border-left: 2px solid var(--color-neon-cyan);
+}
+.cyber-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 15px; height: 15px;
+  border-bottom: 2px solid var(--color-neon-pink);
+  border-right: 2px solid var(--color-neon-pink);
+}
+
+/* Neon text */
+.neon-text-cyan {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+.neon-text-pink {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+}
+
+/* Cyber Button */
+.cyber-btn {
+  background: rgba(0, 240, 255, 0.05);
+  color: var(--color-neon-cyan);
+  border: 1px solid var(--color-neon-cyan);
+  text-transform: uppercase;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.cyber-btn:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  color: #fff;
+}
+.cyber-btn-active {
+  background: var(--color-neon-cyan);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+  font-weight: bold;
+}
+
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #030305; border-left: 1px solid #111; }
+::-webkit-scrollbar-thumb { background: var(--color-neon-cyan); }
